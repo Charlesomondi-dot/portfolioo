@@ -20,7 +20,7 @@ Portfolio/
     │   ├── Harns Company Profile (Updated).docx
     │   └── Harns Corporate Presentation Deck.pptx
     └── Images/
-        ├── pic.png
+        ├── pic.jpeg
         ├── pic2.jpg
         ├── pic3.jpg
         ├── pic4.jpg
@@ -105,7 +105,7 @@ Add skills in the Skills section:
 ```
 
 ### Update Profile Image
-Replace `Assets/Images/pic.png` with your preferred image, or change the src in hero section.
+Replace `Assets/Images/pic.jpeg` with your preferred image, or change the src in hero section.
 
 ## 🔧 Technical Details
 
