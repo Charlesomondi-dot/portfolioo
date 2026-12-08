@@ -246,7 +246,7 @@ function openPdfModal(path, title) {
 }
 
 function openCVModal() {
-    openPdfModal('Assets/Documents/Charles_CV.pdf', 'Charles Omondi CV');
+    openPdfModal('Assets/Documents/Charles_Omondi_CV.pdf', 'Charles Omondi CV');
 }
 
 function openCertificateModal() {

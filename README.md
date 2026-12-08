@@ -12,7 +12,7 @@ Portfolio/
 ├── README.md           # This file
 └── Assets/
     ├── Documents/
-    │   ├── Charles_CV.pdf
+    │   ├── Charles_Omondi_CV.pdf
     │   ├── Introduction to AI.pdf
     │   ├── PSEA Certificate.pdf
     │   └── Testimonial STJTTID.pdf
