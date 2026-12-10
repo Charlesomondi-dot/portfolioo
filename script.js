@@ -257,6 +257,10 @@ function openPseaCertificateModal() {
     openPdfModal('Assets/Documents/PSEA Certificate.pdf', 'PSEA Certificate');
 }
 
+function openCirisHackathonModal() {
+    openPdfModal('Assets/Documents/Charles Omondi (1).pdf', 'CIRIS TECH 2026 Hackathon Appointment');
+}
+
 function openTestimonialModal() {
     openPdfModal('Assets/Documents/Testimonial STJTTID.pdf', 'Professional Testimonial');
 }
