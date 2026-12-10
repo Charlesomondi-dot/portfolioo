@@ -2,6 +2,65 @@
 // MOBILE MENU FUNCTIONALITY
 // ========================================
 
+const profileCarousel = document.querySelector('.profile-carousel');
+
+if (profileCarousel) {
+    const slides = Array.from(profileCarousel.querySelectorAll('.carousel-slide'));
+    const dots = Array.from(profileCarousel.querySelectorAll('.carousel-dot'));
+    const previousButton = profileCarousel.querySelector('.carousel-prev');
+    const nextButton = profileCarousel.querySelector('.carousel-next');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeSlide = 0;
+    let carouselTimer;
+
+    function showSlide(index) {
+        activeSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle('active', slideIndex === activeSlide);
+            slide.setAttribute('aria-hidden', String(slideIndex !== activeSlide));
+        });
+
+        dots.forEach((dot, dotIndex) => {
+            const isActive = dotIndex === activeSlide;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-selected', String(isActive));
+        });
+    }
+
+    function startCarousel() {
+        if (!prefersReducedMotion) {
+            window.clearInterval(carouselTimer);
+            carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+        }
+    }
+
+    previousButton.addEventListener('click', () => {
+        showSlide(activeSlide - 1);
+        startCarousel();
+    });
+
+    nextButton.addEventListener('click', () => {
+        showSlide(activeSlide + 1);
+        startCarousel();
+    });
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+            startCarousel();
+        });
+    });
+
+    profileCarousel.addEventListener('mouseenter', () => window.clearInterval(carouselTimer));
+    profileCarousel.addEventListener('mouseleave', startCarousel);
+    profileCarousel.addEventListener('focusin', () => window.clearInterval(carouselTimer));
+    profileCarousel.addEventListener('focusout', startCarousel);
+
+    showSlide(0);
+    startCarousel();
+}
+
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
